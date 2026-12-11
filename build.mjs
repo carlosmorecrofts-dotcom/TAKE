@@ -278,7 +278,7 @@ ${v === 'terms' || v === 'member' ? fill(body) : oneH1(fill(body), v)}
   </div>
   <div class="wrap foot-base">
     <span>&copy; ${new Date().getFullYear()} TAKE Coffee &amp; Eatery, TAKE Scooter Rental</span>
-    <span><a href="/staff" rel="nofollow">Staff</a> · Website by <a href="https://djinja-c.com" target="_blank" rel="noopener">Djinja-C</a></span>
+    <span><a href="https://take-staff.pages.dev/" rel="nofollow">Staff</a> · Website by <a href="https://djinja-c.com" target="_blank" rel="noopener">Djinja-C</a></span>
   </div>
 </footer>
 <div class="chat-buddy">
@@ -383,3 +383,29 @@ for (const f of fs.readdirSync(outDir).filter((x) => x.endsWith('.html'))) {
   const p = path.join(outDir, f);
   fs.writeFileSync(p, fs.readFileSync(p, 'utf8').replace(/(\/assets\/(?:js|css)\/[\w.-]+\.(?:js|css))(?=")/g, `$1?v=${STAMP}`));
 }
+
+// ---------------- the staff app is its own web app (2026-12-11): staff-site/ is deployed
+// to the Cloudflare Pages project take-staff, with the same functions/ and the same D1
+// database, so orders and bookings are shared. The website no longer serves it.
+const STAFF_URL = 'https://take-staff.pages.dev';
+const SD = path.join(ROOT, 'staff-site');
+fs.rmSync(SD, { recursive: true, force: true });
+const sdPut = (rel, data) => { const p = path.join(SD, rel); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, data); };
+const sdCopy = (rel) => sdPut(rel, fs.readFileSync(path.join(outDir, rel)));
+sdPut('index.html', fs.readFileSync(path.join(outDir, 'staff.html'), 'utf8').replace('<a class="logo" href="/">', `<a class="logo" href="${CONFIG.site}/" target="_blank" rel="noopener">`));
+const man = JSON.parse(fs.readFileSync(path.join(outDir, 'staff.webmanifest'), 'utf8'));
+Object.assign(man, { id: '/', start_url: '/', scope: '/' });
+man.shortcuts = (man.shortcuts || []).map((s) => ({ ...s, url: s.url.replace(/^\/staff/, '/') }));
+sdPut('staff.webmanifest', JSON.stringify(man, null, 2) + '\n');
+sdPut('staff-sw.js', fs.readFileSync(path.join(outDir, 'staff-sw.js'), 'utf8')
+  .replace("['/staff',", "['/',").replace(/u\.pathname === '\/staff' \|\| u\.pathname === '\/staff\.html' \? '\/staff'/, "u.pathname === '/' || u.pathname === '/index.html' ? '/'")
+  .replace("u.pathname === '/staff.html' ? '/staff'", "u.pathname === '/index.html' ? '/'"));
+['assets/css/style.css', 'assets/css/app.css', 'assets/js/data.js', 'assets/js/staff.js', 'assets/img/logo-word.png', 'favicon.ico',
+  ...fs.readdirSync(path.join(outDir, 'assets', 'img')).filter((f) => /^take-t/.test(f)).map((f) => 'assets/img/' + f)].forEach(sdCopy);
+sdPut('_headers', '/*\n  X-Robots-Tag: noindex, nofollow\n/assets/*\n  Cache-Control: public, max-age=604800\n');
+sdPut('robots.txt', 'User-agent: *\nDisallow: /\n');
+// the website: /staff goes to the new app; an old installed copy unregisters itself
+fs.appendFileSync(path.join(outDir, '_redirects'), `/staff ${STAFF_URL}/ 301\n/staff.html ${STAFF_URL}/ 301\n`);
+fs.writeFileSync(path.join(outDir, 'staff.html'), `<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=${STAFF_URL}/"><title>TAKE staff</title><p>The staff app has moved: <a href="${STAFF_URL}/">${STAFF_URL}</a></p>\n`);
+fs.writeFileSync(path.join(outDir, 'staff-sw.js'), `// the staff app moved to ${STAFF_URL}: this old copy clears itself\nself.addEventListener('install', () => self.skipWaiting());\nself.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.map((x) => caches.delete(x)))).then(() => self.registration.unregister())));\n`);
+console.log('staff app built in staff-site/ for ' + STAFF_URL);

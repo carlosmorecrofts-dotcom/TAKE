@@ -74,3 +74,12 @@ Then add the real bikes in `/staff` > Fleet (model, plate, km).
 - Logo file (`icon.svg` is a stand-in "T"), owner name and a line of story.
 - How many of each bike, with plates (entered in /staff).
 - Staff PIN.
+
+## Staff app: its own web app (2026-12-11)
+
+The staff app is no longer part of the website. It lives at https://take-staff.pages.dev (Cloudflare Pages project `take-staff`).
+
+- `node build.mjs` writes it to `staff-site/` (same page, same staff.js, its own manifest and offline worker, start and scope `/`).
+- Deploy: copy `staff-site/` and `functions/` to `C:\Users\carlo\Djinja\take-staff-deploy`, with a `wrangler.toml` that says `name = "take-staff"` and `pages_build_output_dir = "staff-site"` and the same D1 `take` binding, then `npx wrangler@3 pages deploy --branch main`.
+- Same database as the website, so orders, bookings and the fleet are shared. Secret on take-staff: `STAFF_PIN` (from `.private/staff-pin.txt`). Any secret a staff action needs later (Xendit, Resend) must be set on BOTH projects.
+- The website's `/staff` is a 301 to the new address; its old offline worker unregisters itself.
