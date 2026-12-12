@@ -411,3 +411,21 @@ fs.appendFileSync(path.join(outDir, '_redirects'), `/staff ${STAFF_URL}/ 301\n/s
 fs.writeFileSync(path.join(outDir, 'staff.html'), `<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=${STAFF_URL}/"><title>TAKE staff</title><p>The staff app has moved: <a href="${STAFF_URL}/">${STAFF_URL}</a></p>\n`);
 fs.writeFileSync(path.join(outDir, 'staff-sw.js'), `// the staff app moved to ${STAFF_URL}: this old copy clears itself\nself.addEventListener('install', () => self.skipWaiting());\nself.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.map((x) => caches.delete(x)))).then(() => self.registration.unregister())));\n`);
 console.log('staff app built in staff-site/ for ' + STAFF_URL);
+
+// ---------------- 2026-12-12: TAKE's staff tools are now the Djinja-C apps 2DKitchen and 2DRide
+// (source: OneDrive\Djinja\2DStaff). The old take-staff address becomes a page with the two,
+// and an old installed copy of the staff app clears itself.
+const CHOOSER = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TAKE staff</title><meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@900&family=Inter:wght@500;600&display=swap" rel="stylesheet">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#03060d;color:#eaf4ff;font:500 16px Inter,sans-serif}main{max-width:520px;padding:24px;text-align:center}
+h1{font:900 26px Orbitron,sans-serif;margin:0 0 8px}p{color:#9db2c7}a.app{display:block;margin:16px 0;padding:20px;border-radius:18px;border:1px solid rgba(0,200,255,.3);background:linear-gradient(160deg,rgba(16,28,48,.92),rgba(6,12,22,.96));color:#fff;text-decoration:none}
+a.app b{font:900 24px Orbitron,sans-serif;display:block}a.app b span{color:#00ffaa}a.app small{color:#9db2c7}.code{font-weight:600;color:#00ffaa}</style></head>
+<body><main><h1>TAKE staff</h1><p>Sign in with business code <span class="code">take</span> and your usual PIN.</p>
+<a class="app" href="https://2dkitchen.pages.dev/"><b><span>2D</span>Kitchen</b><small>Orders, kitchen screen, till and takings</small></a>
+<a class="app" href="https://2dride.pages.dev/"><b><span>2D</span>Ride</b><small>Bookings, fleet, hand-over and live map</small></a>
+<p><small>by Djinja-C</small></p></main>
+<script>if (navigator.serviceWorker) navigator.serviceWorker.getRegistrations().then(function (r) { r.forEach(function (x) { x.unregister(); }); });</script></body></html>
+`;
+fs.writeFileSync(path.join(SD, 'index.html'), CHOOSER);
+fs.writeFileSync(path.join(SD, 'staff-sw.js'), "self.addEventListener('install', () => self.skipWaiting());\nself.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.map((x) => caches.delete(x)))).then(() => self.registration.unregister())));\n");
+console.log('take-staff is now the page with 2DKitchen and 2DRide');

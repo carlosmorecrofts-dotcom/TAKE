@@ -1,86 +1,10 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TAKE staff</title><meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0c0a0a"><link rel="manifest" href="/staff.webmanifest"><link rel="icon" type="image/png" sizes="32x32" href="/assets/img/take-t-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/assets/img/take-t-192.png">
-<link rel="apple-touch-icon" href="/assets/img/take-t-180.png">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="TAKE staff">
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="/assets/css/style.css?v=mxkbxnrb"><link rel="stylesheet" href="/assets/css/app.css?v=mxkbxnrb">
-</head><body class="page-staff">
-<div class="login" id="login">
-  <form class="card form" id="loginForm">
-    <img class="word" src="/assets/img/logo-word.png" alt="TAKE" width="192" height="64">
-    <h2>Staff</h2>
-    <label>PIN<input type="password" name="pin" inputmode="numeric" autocomplete="current-password" required></label>
-    <button class="btn btn-green" type="submit">Open</button>
-    <p class="form-note" id="loginNote"></p>
-  </form>
-</div>
-<div id="app" hidden>
-  <div class="st-top">
-    <a class="logo" href="https://take-canggu.pages.dev/" target="_blank" rel="noopener"><img class="word" src="/assets/img/logo-word.png" alt="TAKE" width="102" height="34"><span><b>staff</b></span></a>
-    <div class="st-dev">
-      <span class="st-clock" id="clock"></span>
-      <button type="button" class="sb" id="modeBtn" title="Choose what this screen shows"></button>
-      <button type="button" class="sb" id="soundBtn"></button>
-      <button type="button" class="sb" id="talkBtn"></button>
-      <button type="button" class="sb" id="svBtn" data-i18n-skip>Sound &amp; voice</button>
-      <button type="button" class="sb" id="fsBtn" title="Full screen">Full screen</button>
-      <button type="button" class="sb go" id="installBtn">Install app</button>
-      <span class="lang-slot" data-lang-slot></span>
-    </div>
-    <div class="st-tabs" role="tablist">
-      <button role="tab" data-tab="kitchen" aria-selected="true">Kitchen <span class="badge" id="bKitchen" hidden></span></button>
-      <button role="tab" data-tab="rentals">Rentals <span class="badge" id="bRentals" hidden></span></button>
-      <button role="tab" data-tab="calendar">Calendar</button>
-      <button role="tab" data-tab="fleet">Fleet <span class="badge" id="bFleet" hidden></span></button>
-      <button role="tab" data-tab="members">Members</button>
-      <button role="tab" data-tab="map">Map</button>
-      <button role="tab" data-tab="today">Today</button>
-    </div>
-  </div>
-  <div class="st-offline" id="offline" hidden>No connection. Showing the last orders; trying again...</div>
-  <main class="st-main">
-    <section data-pane="kitchen"><h2>Kitchen</h2><div class="cols" id="kitchen"></div></section>
-    <section data-pane="rentals" hidden>
-      <div class="row" style="justify-content:space-between;align-items:center"><h2>Rentals &amp; drivers</h2><button class="sb go" id="walkIn" type="button">+ Walk-in</button></div>
-      <div class="cols" id="rentals"></div>
-    </section>
-    <section data-pane="calendar" hidden>
-      <div class="row" style="justify-content:space-between;align-items:center">
-        <h2>Who has which scooter</h2>
-        <div class="row"><button class="sb" type="button" id="calPrev">&larr; Earlier</button><button class="sb" type="button" id="calToday">Today</button><button class="sb" type="button" id="calNext">Later &rarr;</button></div>
-      </div>
-      <p class="mute" style="margin-bottom:12px">The same data the website calendar uses. Each model row shows how many are still free; under it, every booking. Tap a booking to open it.</p>
-      <div class="gantt-wrap"><table class="gantt" id="gantt"></table></div>
-    </section>
-    <section data-pane="members" hidden>
-      <h2>Members</h2>
-      <p class="mute" style="margin-bottom:12px">People who signed in on the website. Points come from paid orders and rentals; you can add or take away points with a reason.</p>
-      <div style="overflow:auto"><table class="tbl" id="members"></table></div>
-    </section>
-    <section data-pane="fleet" hidden>
-      <div class="row" style="justify-content:space-between;align-items:center"><h2>Fleet</h2><button class="sb go" id="addBike" type="button">+ Add bike</button></div>
-      <div style="overflow:auto"><table class="tbl" id="fleet"></table></div>
-      <h2 style="margin-top:34px">Service log</h2><div style="overflow:auto"><table class="tbl" id="svc"></table></div>
-    </section>
-    <section data-pane="map" hidden>
-      <h2>Where the bikes are</h2>
-      <p class="mute" style="margin-bottom:12px">Only renters who pressed "Share my location" on their booking page show here. Trails are deleted when the bike is checked in.</p>
-      <div id="map"></div>
-    </section>
-    <section data-pane="today" hidden>
-      <h2>Today</h2>
-      <div class="row" style="margin-bottom:16px"><input type="date" id="day" class="sb"></div>
-      <div class="kpis" id="kpis"></div>
-    </section>
-  </main>
-</div>
-<div class="dlg" id="dlg" hidden><form class="card form" id="dlgForm"></form></div>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="/assets/js/data.js?v=mxkbxnrb"></script><script src="/assets/js/staff-voice-text.js?v=mxkbxnrb"></script><script src="/assets/js/staff.js?v=mxkbxnrb"></script>
-<script src="/i18n.js" defer></script><script src="/assets/js/currency.js?v=mxkbxnrb"></script>
-</body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TAKE staff</title><meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@900&family=Inter:wght@500;600&display=swap" rel="stylesheet">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#03060d;color:#eaf4ff;font:500 16px Inter,sans-serif}main{max-width:520px;padding:24px;text-align:center}
+h1{font:900 26px Orbitron,sans-serif;margin:0 0 8px}p{color:#9db2c7}a.app{display:block;margin:16px 0;padding:20px;border-radius:18px;border:1px solid rgba(0,200,255,.3);background:linear-gradient(160deg,rgba(16,28,48,.92),rgba(6,12,22,.96));color:#fff;text-decoration:none}
+a.app b{font:900 24px Orbitron,sans-serif;display:block}a.app b span{color:#00ffaa}a.app small{color:#9db2c7}.code{font-weight:600;color:#00ffaa}</style></head>
+<body><main><h1>TAKE staff</h1><p>Sign in with business code <span class="code">take</span> and your usual PIN.</p>
+<a class="app" href="https://2dkitchen.pages.dev/"><b><span>2D</span>Kitchen</b><small>Orders, kitchen screen, till and takings</small></a>
+<a class="app" href="https://2dride.pages.dev/"><b><span>2D</span>Ride</b><small>Bookings, fleet, hand-over and live map</small></a>
+<p><small>by Djinja-C</small></p></main>
+<script>if (navigator.serviceWorker) navigator.serviceWorker.getRegistrations().then(function (r) { r.forEach(function (x) { x.unregister(); }); });</script></body></html>
