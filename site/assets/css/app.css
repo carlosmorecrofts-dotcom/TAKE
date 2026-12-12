@@ -192,3 +192,6 @@ body.kds .tk .sb.go { flex: 1 1 100%; }
 .cur-item:hover, .cur-item[aria-selected="true"] { background: rgba(255, 90, 110, .14); }
 .cur-note { margin: 6px 8px 4px; font-size: 11.5px; color: #b9a9a5; }
 @media (max-width: 680px) { .cur-btn { height: 34px; min-width: 38px; padding: 0 9px; font-size: 13px; } }
+
+/* a ghost button made with <button> must not take the browser's white background (staff dialogs: Close) */
+button.btn-ghost { background: transparent; }
