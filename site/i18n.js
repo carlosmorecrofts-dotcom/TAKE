@@ -4,7 +4,7 @@
 (function(){
   'use strict';
 
-  var BUILD = '390ce5825f';
+  var BUILD = 'f7782e84af';
 
   // Ordered most-used first. No flag emoji: Windows draws them as two letters,
   // and a flag is a country, not a language.
@@ -155,10 +155,13 @@
   // `kids` keeps each child's number for the life of the unit: a translation
   // may put the children in another order, and reading the page back must
   // still call them by the numbers the English gave them.
+  // a price the currency picker (currency.js) converted is read as its rupiah original,
+  // so translations keep matching whatever currency is shown
+  function tv(c){ return c.__curOrig !== undefined && c.nodeValue === c.__curOut ? c.__curOrig : c.nodeValue; }
   function serialize(el, kids){
     var s = '';
     for(var c = el.firstChild; c; c = c.nextSibling){
-      if(c.nodeType === 3){ s += esc(c.nodeValue); continue; }
+      if(c.nodeType === 3){ s += esc(tv(c)); continue; }
       if(c.nodeType !== 1) continue;
       var at = kids.indexOf(c);
       if(at < 0){ kids.push(c); at = kids.length - 1; }
@@ -217,7 +220,7 @@
     for(var c = el.firstChild; c; c = c.nextSibling){
       if(c.nodeType === 1){ collect(c, out); continue; }
       if(c.nodeType !== 3 || !hasLetters(c.nodeValue) || known(c)) continue;
-      var raw = c.nodeValue, tk = esc(norm(raw));
+      var raw = tv(c), tk = esc(norm(raw));
       out.push(remember(c, { type: 'text', node: c, key: tk, id: hashId(tk), shown: tk,
                              lead: /^\s/.test(raw) ? ' ' : '', trail: /\s$/.test(raw) ? ' ' : '' }));
     }
@@ -308,7 +311,7 @@
       now = norm(serialize(u.el, u.kids));
       if(now !== u.shown){ var kids = []; now = norm(serialize(u.el, kids)); u.kids = kids; }   // new content: number it afresh
     }
-    else if(u.type === 'text') now = esc(norm(u.node.nodeValue));
+    else if(u.type === 'text') now = esc(norm(tv(u.node)));
     else if(u.type === 'key') now = esc(norm(u.el.textContent));
     else return;
     if(now === u.shown) return;

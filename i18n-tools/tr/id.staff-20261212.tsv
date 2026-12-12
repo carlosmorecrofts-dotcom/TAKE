@@ -1,0 +1,145 @@
+624	=
+625	=
+626	TAKE staf
+627	Staf
+628	=
+629	Buka
+630	staf
+631	Pilih apa yang ditampilkan layar ini
+632	Kasir ▾
+633	Ketuk untuk menyalakan suara
+634	Suara aktif
+635	Layar penuh
+636	Pasang aplikasi
+637	Dapur <1/>
+638	Sewa <1/>
+639	Kalender
+640	Armada <1/>
+641	Anggota
+642	Peta
+643	Hari ini
+644	Tidak ada koneksi. Menampilkan pesanan terakhir; mencoba lagi...
+645	Dapur
+646	Sewa & sopir
+647	+ Datang langsung
+648	Siapa membawa skuter mana
+649	← Sebelumnya
+650	Berikutnya →
+651	Data yang sama dengan kalender situs web. Setiap baris model menunjukkan berapa yang masih tersedia; di bawahnya, setiap pemesanan. Ketuk pemesanan untuk membukanya.
+652	Orang yang masuk di situs web. Poin berasal dari pesanan dan sewa yang dibayar; Anda bisa menambah atau mengurangi poin dengan alasan.
+653	Armada
+654	+ Tambah motor
+655	Catatan servis
+656	Lokasi motor
+657	Hanya penyewa yang menekan “Bagikan lokasi saya” di halaman pemesanan mereka yang tampil di sini. Jejak dihapus saat motor dikembalikan.
+658	Pesanan Anda kosong. Ketuk + pada hidangan dulu.
+659	Tidak dapat menghubungi sistem kami (
+660	Tanggal kembali harus setelah pengambilan.
+661	Permintaan skuter TAKE
+662	Permintaan sopir TAKE
+663	Dalam perjalanan
+664	Menunggu pembayaran
+665	Permintaan terkirim
+666	Selamat berkendara
+667	Sudah dikembalikan, terima kasih
+668	Membagikan lokasi saya
+669	Bagikan lokasi saya
+670	Ponsel ini tidak dapat membagikan lokasi. Silakan hubungi kami lewat WhatsApp.
+671	Berhenti berbagi.
+672	Meminta ponsel Anda...
+673	Berhenti berbagi
+674	Pesanan & pemesanan
+675	Data pengendara
+676	Gabung TAKE
+677	Selamat datang kembali
+678	Buat akun saya
+679	Masuk
+680	Gratis. Kami hanya memakai email dan WhatsApp Anda untuk pesanan dan pemesanan Anda.
+681	Lupa kata sandi? Hubungi TAKE lewat WhatsApp dan kami atur ulang.
+682	Terkirim. Buka tautan di email itu di ponsel ini.
+683	Tunggu sebentar...
+684	Anda sudah masuk.
+685	Email ini sudah memiliki akun. Masuk dengan kata sandi Anda.
+686	Menunggu kami
+687	Diperlukan sebelum sewa pertama Anda
+688	Ambil foto
+689	Pilih file
+690	Anggota pendiri
+691	Ubah kata sandi
+692	Buat kata sandi
+693	Hapus dokumen ini? Anda akan memerlukannya lagi sebelum sewa berikutnya.
+694	PDF ini lebih dari 1 MB. Silakan ambil foto saja.
+695	File itu bukan foto yang bisa kami baca. Coba JPG atau PNG.
+696	Masuk dengan Google tidak selesai. Coba lagi, atau gunakan email Anda.
+697	Tautan masuk itu sudah kedaluwarsa atau sudah dipakai. Kirim tautan baru.
+698	Yang terakhir
+699	Halo TAKE, saya ingin menyewa skuter.
+700	Pesan sesuai permintaan: pilih tanggal Anda dan kami konfirmasi skuter ini lewat WhatsApp sebelum Anda membayar.
+701	Ketuk hari pengambilan Anda.
+702	Sekarang ketuk hari pengembalian Anda.
+703	Harga lewat WhatsApp
+704	Tambah data pengendara untuk memesan
+705	Kirim permintaan pemesanan
+706	Maaf, ada hari di antaranya yang sudah dipesan. Pilih masa sewa lebih singkat atau skuter lain.
+707	Masuk untuk memesan skuter Anda. Tanggal Anda tetap tersimpan.
+708	Sebelum sewa pertama Anda, kami perlu beberapa data pengendara.
+709	Terjadi kesalahan.
+710	Tidak dapat menghubungi kami. Periksa koneksi Anda dan coba lagi.
+711	Anda sudah masuk. Lengkapi beberapa data pengendara dan skuter Anda terpesan.
+712	Sewa skuter dibayar di muka saat memesan. Makanan bisa dibayar saat memesan atau di kasir. Pembayaran online lewat QRIS, dompet digital, transfer bank, atau kartu.
+713	Suara mati
+714	Suara aktif. Saya akan membacakan pesanan baru dan mengingatkan Anda.
+715	Layar dapur ▾
+716	Suara mati
+717	Suara nyala
+718	Layar ini untuk apa?
+719	Perangkat ini
+720	Kasir: pesanan, pemesanan, armada, pendapatan
+721	Layar dapur: hanya pesanan makanan, besar, selalu menyala
+722	=
+723	Terpasang. Buka “TAKE staf” dari layar utama.
+724	Pasang TAKE staf
+725	Di iPad, di Safari: ketuk tombol Bagikan (kotak dengan panah), lalu “Tambahkan ke Layar Utama”, lalu Tambah.
+726	Di Chrome: buka menu (tiga titik), lalu “Transmisikan, simpan, dan bagikan”, lalu “Instal halaman sebagai aplikasi”. Di tablet Android: menu, lalu “Tambahkan ke layar utama”, lalu Instal.
+727	Pesanan baru
+728	Pesanan atau pemesanan baru
+729	Selesai hari ini
+730	Mulai masak
+731	Sudah diserahkan
+732	Batalkan pesanan ini?
+733	Permintaan dan menunggu pembayaran
+734	Terkonfirmasi, siap diserahkan
+735	Sedang disewa
+736	Baru kembali
+737	Belum dibayar
+738	Serahkan motor
+739	Perjalanan selesai
+740	Terima kembali
+741	Harga (Rp)
+742	Deposit (Rp)
+743	Batalkan konfirmasi? Ini kembali ke Permintaan.
+744	Batalkan penyerahan? Motor kembali tersedia.
+745	Batalkan “perjalanan selesai”?
+746	Tanggal kembali baru
+747	Harga total baru (Rp)
+748	Tidak ada motor tersedia. Terima kembali atau kosongkan satu di Armada dulu.
+749	Kilometer odometer
+750	Deposit diterima (Rp)
+751	Motor keluar. Kirim tautan ke penyewa agar bisa membagikan lokasi bila perlu.
+752	Sudah diterima
+753	Model skuter (atau tujuan)
+754	Menginap di
+755	JATUH TEMPO sekarang
+756	Apa yang dikerjakan
+757	Ganti oli
+758	Biaya (Rp)
+759	Ubah motor
+760	Tambah motor
+761	Pelat nomor (DK ...)
+762	Ganti oli setiap (km)
+763	Tidak dapat membuka dokumen.
+764	Tambah atau kurangi poin
+765	Poin (mis. 20 atau -20)
+766	Toko TAKE
+767	Penyewa ini belum membagikan lokasi.
+768	=

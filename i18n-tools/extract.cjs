@@ -13,7 +13,7 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const SITE = path.join(ROOT, 'site');
 const OUT = path.join(__dirname, 'strings.tsv');
-const PAGES = ['/', '/ride'];
+const PAGES = ['/', '/ride', '/staff-app'];
 const PREVIEW = '';
 // Text a page's own script writes later, so no scan ever sees it.
 // sentences the site's scripts write later (main, member, book, staff-free), gathered by script-strings.cjs
@@ -25,9 +25,10 @@ function serve() {
     const srv = http.createServer((req, res) => {
       let p = decodeURIComponent(req.url.split('?')[0]);
       if (p === '/') p = '/index.html';
-      let f = path.join(SITE, p);
+      // the staff app is its own site now (staff-site/), same assets
+      let f = p === '/staff-app' ? path.join(ROOT, 'staff-site', 'index.html') : path.join(SITE, p);
       if (!path.extname(f)) f += '.html';
-      if (!f.startsWith(SITE) || !fs.existsSync(f)) { res.writeHead(404); return res.end(); }
+      if (!f.startsWith(ROOT) || !fs.existsSync(f)) { res.writeHead(404); return res.end(); }
       res.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream' });
       fs.createReadStream(f).pipe(res);
     });

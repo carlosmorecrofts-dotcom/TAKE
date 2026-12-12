@@ -127,12 +127,17 @@
   }
 
   // progress rail down the right edge with the THEME marker on it
-  var mk = (window.THEME && THEME.paths[document.body.classList.contains('page-ride') ? THEME.marker : (THEME.markerEat || THEME.marker)]) || 'M12 4v16';
+  // the symbol follows the side being shown: the cafe/scooters switch changes html[data-v] without a reload
+  var isRide = function () { var v = document.documentElement.dataset.v; return v ? v === 'ride' : document.body.classList.contains('page-ride'); };
+  var markPath = function () { return (window.THEME && THEME.paths[isRide() ? THEME.marker : (THEME.markerEat || THEME.marker)]) || 'M12 4v16'; };
+  var mk = markPath();
   var rail = document.createElement('div');
   rail.className = 'scroll-rail'; rail.setAttribute('aria-hidden', 'true');
   rail.innerHTML = '<span class="sr-fill"></span><span class="sr-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="' + mk + '"/></svg></span>';
   document.body.appendChild(rail);
   var fill = rail.firstChild, mark = rail.lastChild;
+  new MutationObserver(function () { var p = mark.querySelector('path'); if (p) p.setAttribute('d', markPath()); })
+    .observe(document.documentElement, { attributes: true, attributeFilter: ['data-v'] });
   function onScroll() {
     var max = document.documentElement.scrollHeight - innerHeight;
     var p = max > 0 ? Math.min(1, scrollY / max) : 0;

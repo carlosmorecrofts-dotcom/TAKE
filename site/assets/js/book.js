@@ -13,6 +13,11 @@
   var iso = function (d) { return new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
   var parse = function (s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); };
   var nights = function (a, b) { return Math.round((parse(b) - parse(a)) / DAY); };
+  // month and weekday names in the page's language, from the browser (the language menu changes html lang)
+  var lang = function () { return document.documentElement.lang || 'en'; };
+  function monthTitle(y, mo) { try { var t = new Date(y, mo, 1).toLocaleDateString(lang(), { month: 'long', year: 'numeric' }); return t.charAt(0).toUpperCase() + t.slice(1); } catch (e) { return MONTHS[mo] + ' ' + y; } }
+  function weekDays() { var out = []; for (var i = 0; i < 7; i++) { try { out.push(new Date(2024, 0, 1 + i).toLocaleDateString(lang(), { weekday: 'short' }).replace(/\.$/, '')); } catch (e) { out.push(['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'][i]); } } return out; }
+  new MutationObserver(function () { if (document.querySelector('.cal-month')) draw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
   var S = { pay: 'cash', model: (T.bikes.filter(function (b) { return b.day; })[0] || T.bikes[0]).id, month: null, avail: {}, total: null, start: null, end: null, msg: '', busy: false, usePoints: false };
@@ -55,7 +60,7 @@
       if (S.start && !S.end && a && !a.past && a.free < 1 && date > S.start && rangeOk(S.start, date)) { cls += ' can-return'; attrs = ' data-d="' + date + '"'; label = 'Return'; }
       cells += '<button type="button" class="' + cls + '"' + attrs + (attrs ? '' : ' disabled') + ' aria-label="' + date + (label ? ', ' + label : '') + '"><b>' + d + '</b>' + (label ? '<small>' + label + '</small>' : '') + '</button>';
     }
-    return '<div class="cal-month"><h4>' + MONTHS[mo] + ' ' + y + '</h4><div class="cal-week"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div><div class="cal-grid">' + cells + '</div></div>';
+    return '<div class="cal-month"><h4 data-i18n-skip>' + monthTitle(y, mo) + '</h4><div class="cal-week" data-i18n-skip>' + weekDays().map(function (w) { return '<span>' + w + '</span>'; }).join('') + '</div><div class="cal-grid">' + cells + '</div></div>';
   }
   // every night from pick-up to the night before return needs a free bike
   // before the booking system is switched on: say so, and book on WhatsApp

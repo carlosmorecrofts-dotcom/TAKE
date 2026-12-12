@@ -199,6 +199,7 @@ function staffLayout(meta, body) {
 ${fill(body)}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="/assets/js/data.js"></script><script src="/assets/js/staff.js"></script>
+<script src="/i18n.js" defer></script><script src="/assets/js/currency.js"></script>
 </body></html>
 `;
 }
@@ -400,7 +401,8 @@ sdPut('staff.webmanifest', JSON.stringify(man, null, 2) + '\n');
 sdPut('staff-sw.js', fs.readFileSync(path.join(outDir, 'staff-sw.js'), 'utf8')
   .replace("['/staff',", "['/',").replace(/u\.pathname === '\/staff' \|\| u\.pathname === '\/staff\.html' \? '\/staff'/, "u.pathname === '/' || u.pathname === '/index.html' ? '/'")
   .replace("u.pathname === '/staff.html' ? '/staff'", "u.pathname === '/index.html' ? '/'"));
-['assets/css/style.css', 'assets/css/app.css', 'assets/js/data.js', 'assets/js/staff.js', 'assets/img/logo-word.png', 'favicon.ico',
+['assets/css/style.css', 'assets/css/app.css', 'assets/js/data.js', 'assets/js/staff.js', 'assets/js/currency.js', 'i18n.js', 'assets/img/logo-word.png', 'favicon.ico',
+  ...fs.readdirSync(path.join(outDir, 'i18n')).map((f) => 'i18n/' + f),
   ...fs.readdirSync(path.join(outDir, 'assets', 'img')).filter((f) => /^take-t/.test(f)).map((f) => 'assets/img/' + f)].forEach(sdCopy);
 sdPut('_headers', '/*\n  X-Robots-Tag: noindex, nofollow\n/assets/*\n  Cache-Control: public, max-age=604800\n');
 sdPut('robots.txt', 'User-agent: *\nDisallow: /\n');

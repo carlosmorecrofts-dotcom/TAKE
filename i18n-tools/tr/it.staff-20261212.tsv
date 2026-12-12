@@ -1,0 +1,145 @@
+624	=
+625	=
+626	TAKE staff
+627	Staff
+628	=
+629	Apri
+630	staff
+631	Scegli cosa mostra questo schermo
+632	Cassa ▾
+633	Tocca per attivare il suono
+634	Voce attiva
+635	Schermo intero
+636	Installa l'app
+637	Cucina <1/>
+638	Noleggi <1/>
+639	Calendario
+640	Flotta <1/>
+641	Membri
+642	Mappa
+643	Oggi
+644	Nessuna connessione. Mostro gli ultimi ordini; riprovo...
+645	Cucina
+646	Noleggi e autisti
+647	+ Cliente al banco
+648	Chi ha quale scooter
+649	← Prima
+650	Dopo →
+651	Gli stessi dati del calendario del sito. Ogni riga di modello mostra quanti sono ancora liberi; sotto, ogni prenotazione. Tocca una prenotazione per aprirla.
+652	Persone che hanno effettuato l’accesso sul sito. I punti arrivano da ordini e noleggi pagati; puoi aggiungere o togliere punti con un motivo.
+653	Flotta
+654	+ Aggiungi moto
+655	Registro manutenzione
+656	Dove sono le moto
+657	Qui compaiono solo i clienti che hanno premuto “Condividi la mia posizione” nella pagina della prenotazione. I percorsi vengono cancellati alla riconsegna della moto.
+658	Il tuo ordine è vuoto. Tocca prima + su un piatto.
+659	Impossibile raggiungere il nostro sistema (
+660	La data di riconsegna deve essere dopo il ritiro.
+661	Richiesta scooter TAKE
+662	Richiesta autista TAKE
+663	In arrivo
+664	In attesa di pagamento
+665	Richiesta inviata
+666	Buon viaggio
+667	Riconsegnato, grazie
+668	Condivido la mia posizione
+669	Condividi la mia posizione
+670	Questo telefono non può condividere la posizione. Scrivici su WhatsApp.
+671	Condivisione interrotta.
+672	Chiedo al tuo telefono...
+673	Interrompi condivisione
+674	Ordini e prenotazioni
+675	Dati del guidatore
+676	Unisciti a TAKE
+677	Bentornato
+678	Crea il mio account
+679	Accedi
+680	Gratis. Usiamo la tua email e il tuo WhatsApp solo per ordini e prenotazioni.
+681	Password dimenticata? Scrivi a TAKE su WhatsApp e la reimpostiamo.
+682	Inviato. Apri il link nell’email su questo telefono.
+683	Un momento...
+684	Hai effettuato l’accesso.
+685	Questa email ha già un account. Accedi con la tua password.
+686	In attesa di noi
+687	Necessario prima del primo noleggio
+688	Scatta foto
+689	Scegli file
+690	Membro fondatore
+691	Cambia password
+692	Imposta una password
+693	Eliminare questo documento? Ti servirà di nuovo prima del prossimo noleggio.
+694	Questo PDF supera 1 MB. Scatta invece una foto.
+695	Questo file non è una foto leggibile. Prova un JPG o un PNG.
+696	L’accesso con Google non è terminato. Riprova o usa la tua email.
+697	Quel link di accesso è scaduto o già usato. Inviatene uno nuovo.
+698	L’ultimo
+699	Ciao TAKE, vorrei noleggiare uno scooter.
+700	Prenotazione su richiesta: scegli le date e confermiamo questo scooter su WhatsApp prima che paghi.
+701	Tocca il giorno del ritiro.
+702	Ora tocca il giorno della riconsegna.
+703	Prezzo su WhatsApp
+704	Aggiungi i dati del guidatore per prenotare
+705	Invia richiesta di prenotazione
+706	Spiacenti, un giorno in mezzo è già prenotato. Scegli un periodo più breve o un altro scooter.
+707	Accedi per prenotare il tuo scooter. Le date restano salvate.
+708	Prima del primo noleggio ci servono alcuni dati del guidatore.
+709	Qualcosa è andato storto.
+710	Impossibile raggiungerci. Controlla la connessione e riprova.
+711	Hai effettuato l’accesso. Ancora qualche dato del guidatore e lo scooter è prenotato.
+712	I noleggi di scooter si pagano in anticipo alla prenotazione. Il cibo si può pagare all’ordine o al banco. Il pagamento online è con QRIS, portafogli digitali, bonifico o carta.
+713	Voce disattivata
+714	Voce attiva. Leggerò i nuovi ordini e te li ricorderò.
+715	Schermo cucina ▾
+716	Suono disattivato
+717	Suono attivo
+718	A cosa serve questo schermo?
+719	Questo dispositivo
+720	Cassa: ordini, prenotazioni, flotta, incassi
+721	Schermo cucina: solo ordini di cibo, grande, sempre acceso
+722	=
+723	Installata. Apri “TAKE staff” dalla schermata Home.
+724	Installa TAKE staff
+725	Su iPad, in Safari: tocca Condividi (quadrato con freccia), poi “Aggiungi alla schermata Home”, poi Aggiungi.
+726	In Chrome: apri il menu (tre puntini), poi “Trasmetti, salva e condividi”, poi “Installa pagina come app”. Su un tablet Android: menu, poi “Aggiungi a schermata Home”, poi Installa.
+727	Nuovo ordine
+728	Nuovo ordine o prenotazione
+729	Fatto oggi
+730	Inizia a cucinare
+731	Consegnato
+732	Annullare questo ordine?
+733	Richieste e in attesa di pagamento
+734	Confermato, da consegnare
+735	Fuori ora
+736	Rientrato da poco
+737	Non pagato
+738	Consegna moto
+739	Viaggio fatto
+740	Ritira
+741	Prezzo (Rp)
+742	Deposito (Rp)
+743	Annullare la conferma? Torna nelle Richieste.
+744	Annullare la consegna? La moto torna disponibile.
+745	Annullare “viaggio fatto”?
+746	Nuova data di riconsegna
+747	Nuovo prezzo totale (Rp)
+748	Nessuna moto disponibile. Ritirane una o liberane una nella Flotta prima.
+749	Contachilometri km
+750	Deposito ricevuto (Rp)
+751	Moto fuori. Invia al cliente il suo link perché condivida la posizione se serve.
+752	Ritirato
+753	Modello di scooter (o destinazione)
+754	Alloggio
+755	IN SCADENZA ora
+756	Cosa è stato fatto
+757	Cambio olio
+758	Costo (Rp)
+759	Modifica moto
+760	Aggiungi moto
+761	Targa (DK ...)
+762	Cambio olio ogni (km)
+763	Impossibile aprire il documento.
+764	Aggiungi o togli punti
+765	Punti (es. 20 o -20)
+766	Negozio TAKE
+767	Questo cliente non ha condiviso la posizione.
+768	=

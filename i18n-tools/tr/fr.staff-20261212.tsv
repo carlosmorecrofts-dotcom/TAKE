@@ -1,0 +1,145 @@
+624	=
+625	=
+626	TAKE équipe
+627	Équipe
+628	=
+629	Ouvrir
+630	équipe
+631	Choisir ce que cet écran affiche
+632	Caisse ▾
+633	Touchez pour activer le son
+634	Voix activée
+635	Plein écran
+636	Installer l'appli
+637	Cuisine <1/>
+638	Locations <1/>
+639	Calendrier
+640	Flotte <1/>
+641	Membres
+642	Carte
+643	Aujourd'hui
+644	Pas de connexion. Affichage des dernières commandes ; nouvel essai...
+645	Cuisine
+646	Locations et chauffeurs
+647	+ Client sur place
+648	Qui a quel scooter
+649	← Plus tôt
+650	Plus tard →
+651	Les mêmes données que le calendrier du site. Chaque ligne de modèle indique combien sont encore libres ; dessous, chaque réservation. Touchez une réservation pour l’ouvrir.
+652	Les personnes connectées sur le site. Les points viennent des commandes et locations payées ; vous pouvez ajouter ou retirer des points avec une raison.
+653	Flotte
+654	+ Ajouter un deux-roues
+655	Carnet d'entretien
+656	Où sont les deux-roues
+657	Seuls les loueurs qui ont appuyé sur « Partager ma position » sur leur page de réservation apparaissent ici. Les trajets sont effacés au retour du deux-roues.
+658	Votre commande est vide. Touchez d’abord + sur un plat.
+659	Impossible de joindre notre système (
+660	La date de retour doit être après le retrait.
+661	Demande de scooter TAKE
+662	Demande de chauffeur TAKE
+663	En route
+664	En attente de paiement
+665	Demande envoyée
+666	Bonne route
+667	Rendu, merci
+668	Position partagée
+669	Partager ma position
+670	Ce téléphone ne peut pas partager sa position. Écrivez-nous sur WhatsApp.
+671	Partage arrêté.
+672	Demande à votre téléphone...
+673	Arrêter le partage
+674	Commandes et réservations
+675	Infos du conducteur
+676	Rejoindre TAKE
+677	Bon retour
+678	Créer mon compte
+679	Se connecter
+680	Gratuit. Nous utilisons votre e-mail et votre WhatsApp uniquement pour vos commandes et réservations.
+681	Mot de passe oublié ? Écrivez à TAKE sur WhatsApp et nous le réinitialisons.
+682	Envoyé. Ouvrez le lien de l’e-mail sur ce téléphone.
+683	Un instant...
+684	Vous êtes connecté.
+685	Cet e-mail a déjà un compte. Connectez-vous avec votre mot de passe.
+686	En attente de notre part
+687	Nécessaire avant votre première location
+688	Prendre une photo
+689	Choisir un fichier
+690	Membre fondateur
+691	Changer le mot de passe
+692	Définir un mot de passe
+693	Supprimer ce document ? Vous en aurez de nouveau besoin avant votre prochaine location.
+694	Ce PDF dépasse 1 Mo. Prenez plutôt une photo.
+695	Ce fichier n’est pas une photo lisible. Essayez un JPG ou un PNG.
+696	La connexion Google n’a pas abouti. Réessayez ou utilisez votre e-mail.
+697	Ce lien de connexion a expiré ou a déjà servi. Envoyez-vous-en un nouveau.
+698	Le dernier
+699	Bonjour TAKE, je voudrais louer un scooter.
+700	Réservation sur demande : choisissez vos dates et nous confirmons ce scooter sur WhatsApp avant que vous payiez.
+701	Touchez votre jour de retrait.
+702	Touchez maintenant votre jour de retour.
+703	Prix sur WhatsApp
+704	Ajoutez les infos du conducteur pour réserver
+705	Envoyer la demande de réservation
+706	Désolé, un jour entre les deux est déjà réservé. Choisissez un séjour plus court ou un autre scooter.
+707	Connectez-vous pour réserver votre scooter. Vos dates sont gardées.
+708	Avant votre première location, il nous faut quelques infos sur le conducteur.
+709	Un problème est survenu.
+710	Impossible de nous joindre. Vérifiez votre connexion et réessayez.
+711	Vous êtes connecté. Quelques infos sur le conducteur et votre scooter est réservé.
+712	Les locations de scooter se paient d’avance à la réservation. Les repas se paient à la commande ou au comptoir. Le paiement en ligne se fait par QRIS, portefeuille électronique, virement ou carte.
+713	Voix désactivée
+714	Voix activée. Je lirai les nouvelles commandes et vous les rappellerai.
+715	Écran cuisine ▾
+716	Son coupé
+717	Son activé
+718	À quoi sert cet écran ?
+719	Cet appareil
+720	Caisse : commandes, réservations, flotte, recettes
+721	Écran cuisine : commandes de repas uniquement, en grand, toujours allumé
+722	=
+723	Installé. Ouvrez « TAKE équipe » depuis l’écran d’accueil.
+724	Installer TAKE équipe
+725	Sur iPad, dans Safari : touchez Partager (carré avec une flèche), puis « Sur l’écran d’accueil », puis Ajouter.
+726	Dans Chrome : ouvrez le menu (trois points), puis « Caster, enregistrer et partager », puis « Installer la page en tant qu’appli ». Sur une tablette Android : menu, puis « Ajouter à l’écran d’accueil », puis Installer.
+727	Nouvelle commande
+728	Nouvelle commande ou réservation
+729	Terminé aujourd’hui
+730	Lancer la cuisson
+731	Remis
+732	Annuler cette commande ?
+733	Demandes et paiements en attente
+734	Confirmé, à remettre
+735	En location
+736	Rendu récemment
+737	Non payé
+738	Remettre le deux-roues
+739	Trajet terminé
+740	Réceptionner
+741	Prix (Rp)
+742	Caution (Rp)
+743	Annuler la confirmation ? Elle revient dans les demandes.
+744	Annuler la remise ? Le deux-roues redevient disponible.
+745	Annuler « trajet terminé » ?
+746	Nouvelle date de retour
+747	Nouveau prix total (Rp)
+748	Aucun deux-roues disponible. Réceptionnez-en un ou libérez-en un dans Flotte d’abord.
+749	Compteur km
+750	Caution reçue (Rp)
+751	Deux-roues sorti. Envoyez au loueur son lien pour qu’il partage sa position si besoin.
+752	Réceptionné
+753	Modèle de scooter (ou destination)
+754	Logement
+755	À FAIRE maintenant
+756	Ce qui a été fait
+757	Vidange
+758	Coût (Rp)
+759	Modifier le deux-roues
+760	Ajouter un deux-roues
+761	Plaque (DK ...)
+762	Vidange tous les (km)
+763	Impossible d’ouvrir le document.
+764	Ajouter ou retirer des points
+765	Points (ex. 20 ou -20)
+766	Boutique TAKE
+767	Ce loueur n’a pas partagé de position.
+768	=

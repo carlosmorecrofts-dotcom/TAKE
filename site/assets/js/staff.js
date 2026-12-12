@@ -110,7 +110,8 @@
   };
   $('#soundBtn').onclick = function () {
     var a = audio();
-    if (SOUND && a && a.state === 'running' && this.textContent === 'Sound on') SOUND = false; else SOUND = true;
+    // read the state, not the label: the label is translated
+    if (SOUND && a && a.state === 'running') SOUND = false; else SOUND = true;
     try { localStorage.setItem('take_sound', SOUND ? 'on' : 'off'); } catch (e) {}
     setTimeout(function () { devBar(); beep(); }, 150);
   };

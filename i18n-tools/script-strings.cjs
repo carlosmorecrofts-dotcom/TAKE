@@ -5,11 +5,11 @@
 const fs = require('fs'), path = require('path');
 const JS = path.join(__dirname, '..', 'site', 'assets', 'js');
 const out = new Set();
-for (const f of ['main.js', 'member.js', 'book.js', 'chat.js']) {
+for (const f of ['main.js', 'member.js', 'book.js', 'chat.js', 'staff.js']) {
   const src = fs.readFileSync(path.join(JS, f), 'utf8');
-  const re = /'((?:[^'\\n]|\.)*)'/g; let m;
+  const re = /'((?:[^'\\\n]|\\.)*)'/g; let m; // not a quote, a backslash or a line end (it used to skip every n)
   while ((m = re.exec(src))) {
-    const s = m[1].replace(/\'/g, "'");
+    const s = m[1].replace(/\\'/g, "'");
     if (/[<>{}=\/#]|^\s|\s$|https?:|\.(js|json|jpg|png)$/.test(s)) continue;
     if (!/^[A-Z0-9"(]/.test(s) || s.split(' ').length < 2 || !/[a-z]/.test(s)) continue;
     out.add(s);

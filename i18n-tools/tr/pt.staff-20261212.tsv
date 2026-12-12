@@ -1,0 +1,145 @@
+624	=
+625	=
+626	TAKE equipa
+627	Equipa
+628	=
+629	Abrir
+630	equipa
+631	Escolha o que este ecrã mostra
+632	Caixa ▾
+633	Toque para ligar o som
+634	Voz ligada
+635	Ecrã inteiro
+636	Instalar app
+637	Cozinha <1/>
+638	Alugueres <1/>
+639	Calendário
+640	Frota <1/>
+641	Membros
+642	Mapa
+643	Hoje
+644	Sem ligação. A mostrar os últimos pedidos; a tentar de novo...
+645	Cozinha
+646	Alugueres e motoristas
+647	+ Cliente ao balcão
+648	Quem tem cada scooter
+649	← Antes
+650	Depois →
+651	Os mesmos dados do calendário do site. Cada linha de modelo mostra quantos ainda estão livres; por baixo, cada reserva. Toque numa reserva para a abrir.
+652	Pessoas que entraram no site. Os pontos vêm de pedidos e alugueres pagos; pode adicionar ou retirar pontos com um motivo.
+653	Frota
+654	+ Adicionar mota
+655	Registo de manutenção
+656	Onde estão as motas
+657	Só aparecem aqui os clientes que carregaram em “Partilhar a minha localização” na página da reserva. Os trajetos são apagados quando a mota é devolvida.
+658	O seu pedido está vazio. Toque primeiro em + num prato.
+659	Não foi possível contactar o nosso sistema (
+660	A data de devolução tem de ser depois do levantamento.
+661	Pedido de scooter TAKE
+662	Pedido de motorista TAKE
+663	A caminho
+664	A aguardar pagamento
+665	Pedido enviado
+666	Boa viagem
+667	Devolvido, obrigado
+668	A partilhar a minha localização
+669	Partilhar a minha localização
+670	Este telemóvel não consegue partilhar a localização. Fale connosco no WhatsApp.
+671	Partilha parada.
+672	A perguntar ao seu telemóvel...
+673	Parar de partilhar
+674	Pedidos e reservas
+675	Dados do condutor
+676	Junte-se à TAKE
+677	Bem-vindo de volta
+678	Criar a minha conta
+679	Entrar
+680	Grátis. Só usamos o seu email e WhatsApp para os seus pedidos e reservas.
+681	Esqueceu a palavra-passe? Fale com a TAKE no WhatsApp e nós redefinimo-la.
+682	Enviado. Abra o link do email neste telemóvel.
+683	Um momento...
+684	Entrou na sua conta.
+685	Este email já tem conta. Entre com a sua palavra-passe.
+686	À espera de nós
+687	Necessário antes do primeiro aluguer
+688	Tirar foto
+689	Escolher ficheiro
+690	Membro fundador
+691	Alterar palavra-passe
+692	Definir palavra-passe
+693	Apagar este documento? Vai precisar dele de novo antes do próximo aluguer.
+694	Este PDF tem mais de 1 MB. Tire antes uma foto.
+695	Esse ficheiro não é uma foto que consigamos ler. Experimente JPG ou PNG.
+696	O início de sessão com Google não terminou. Tente de novo ou use o seu email.
+697	Esse link de acesso expirou ou já foi usado. Envie a si mesmo um novo.
+698	O último
+699	Olá TAKE, gostaria de alugar uma scooter.
+700	Reserva a pedido: escolha as datas e confirmamos esta scooter no WhatsApp antes de pagar.
+701	Toque no dia de levantamento.
+702	Agora toque no dia de devolução.
+703	Preço no WhatsApp
+704	Adicione os dados do condutor para reservar
+705	Enviar pedido de reserva
+706	Lamentamos, há um dia pelo meio já reservado. Escolha um período mais curto ou outra scooter.
+707	Entre para reservar a sua scooter. As datas ficam guardadas.
+708	Antes do primeiro aluguer precisamos de alguns dados do condutor.
+709	Algo correu mal.
+710	Não foi possível contactar-nos. Verifique a ligação e tente de novo.
+711	Entrou na conta. Mais alguns dados do condutor e a scooter fica reservada.
+712	Os alugueres de scooter pagam-se antecipadamente ao reservar. A comida pode ser paga ao pedir ou ao balcão. O pagamento online é por QRIS, carteiras digitais, transferência bancária ou cartão.
+713	Voz desligada
+714	Voz ligada. Vou ler os novos pedidos e lembrá-lo.
+715	Ecrã da cozinha ▾
+716	Som desligado
+717	Som ligado
+718	Para que serve este ecrã?
+719	Este dispositivo
+720	Caixa: pedidos, reservas, frota, receitas
+721	Ecrã da cozinha: só pedidos de comida, em grande, sempre ligado
+722	=
+723	Instalada. Abra “TAKE equipa” no ecrã principal.
+724	Instalar TAKE equipa
+725	No iPad, no Safari: toque em Partilhar (quadrado com seta), depois “Adicionar ao ecrã principal” e depois Adicionar.
+726	No Chrome: abra o menu (três pontos), depois “Transmitir, guardar e partilhar” e depois “Instalar página como app”. Num tablet Android: menu, depois “Adicionar ao ecrã principal” e depois Instalar.
+727	Novo pedido
+728	Novo pedido ou reserva
+729	Feito hoje
+730	Começar a cozinhar
+731	Entregue
+732	Cancelar este pedido?
+733	Pedidos e pagamentos pendentes
+734	Confirmado, por entregar
+735	Fora agora
+736	Devolvido há pouco
+737	Não pago
+738	Entregar mota
+739	Viagem feita
+740	Receber
+741	Preço (Rp)
+742	Caução (Rp)
+743	Anular a confirmação? Volta para Pedidos.
+744	Anular a entrega? A mota fica disponível outra vez.
+745	Anular “viagem feita”?
+746	Nova data de devolução
+747	Novo preço total (Rp)
+748	Não há motas disponíveis. Receba uma ou liberte uma na Frota primeiro.
+749	Quilometragem
+750	Caução recebida (Rp)
+751	Mota fora. Envie ao cliente o link para partilhar a localização se for preciso.
+752	Recebido
+753	Modelo de scooter (ou destino)
+754	Alojamento
+755	DEVIDO agora
+756	O que foi feito
+757	Mudança de óleo
+758	Custo (Rp)
+759	Editar mota
+760	Adicionar mota
+761	Matrícula (DK ...)
+762	Mudança de óleo a cada (km)
+763	Não foi possível abrir o documento.
+764	Adicionar ou retirar pontos
+765	Pontos (ex. 20 ou -20)
+766	Loja TAKE
+767	Este cliente não partilhou a localização.
+768	=

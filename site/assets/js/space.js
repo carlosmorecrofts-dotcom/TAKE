@@ -42,7 +42,7 @@ var THEME = {
     ['scooter', [1.08, .30], [-.08, .48], 52, 28, '242,193,78']
   ],
   marker: 'scooter',         // the object on the scroll progress bar (fx.js) on the rental page
-  markerEat: 'scooter'       // the same on the restaurant page (Carlos: always the bike)
+  markerEat: 'cup'           // the same on the restaurant page (Carlos: coffee for the cafe, scooter for scooters)
 };
 
 (function () {
