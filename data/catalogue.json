@@ -31,7 +31,8 @@
       "name": "Fruit Platter",
       "price": 40000,
       "desc": "Papaya, pineapple, dragon fruit, watermelon",
-      "no": 4
+      "no": 4,
+      "img": "menu/fruit-platter-take.jpg"
     },
     {
       "id": "nasi-goreng",
@@ -39,7 +40,7 @@
       "name": "Nasi Goreng",
       "price": 20000,
       "desc": "Rice, cabbage, carrot, green peas, egg",
-      "img": "menu/nasi-goreng.jpg",
+      "img": "menu/nasi-goreng-take.jpg",
       "no": 5
     },
     {
@@ -72,7 +73,8 @@
       "name": "Sweet & Sour Chicken",
       "price": 25000,
       "desc": "Fried chicken in sweet and sour sauce",
-      "no": 9
+      "no": 9,
+      "img": "menu/sweet-sour-chicken-take.jpg"
     },
     {
       "id": "fuyung-hai",
@@ -80,7 +82,8 @@
       "name": "Fuyung Hai",
       "price": 20000,
       "desc": "Egg omelette with chicken, cabbage and carrot, served with sweet and sour sauce",
-      "no": 10
+      "no": 10,
+      "img": "menu/fuyung-hai-take.jpg"
     },
     {
       "id": "cap-cay",
@@ -88,7 +91,8 @@
       "name": "Cap Cay",
       "price": 25000,
       "desc": "Stir-fried mixed vegetables with chicken",
-      "no": 11
+      "no": 11,
+      "img": "menu/cap-cay-take.jpg"
     },
     {
       "id": "steamed-rice",
@@ -127,7 +131,7 @@
       "name": "Margherita",
       "price": 40000,
       "desc": "Tomato sauce, fresh tomato, mozzarella cheese",
-      "img": "menu/margherita.jpg",
+      "img": "menu/pizza-margherita-take.jpg",
       "no": 16
     },
     {
@@ -136,7 +140,8 @@
       "name": "Bolognese",
       "price": 45000,
       "desc": "Spaghetti with minced beef, tomato sauce and parmesan cheese",
-      "no": 17
+      "no": 17,
+      "img": "menu/pasta-bolognese-take.jpg"
     },
     {
       "id": "pasta-carbonara",
@@ -144,7 +149,8 @@
       "name": "Carbonara",
       "price": 50000,
       "desc": "Spaghetti with chicken, creamy garlic sauce and parmesan cheese",
-      "no": 18
+      "no": 18,
+      "img": "menu/pasta-carbonara-take.jpg"
     },
     {
       "id": "pasta-aglio-olio",
@@ -180,7 +186,8 @@
       "cat": "Small bites",
       "name": "Potato Wedges",
       "price": 20000,
-      "no": 23
+      "no": 23,
+      "img": "menu/potato-wedges-take.jpg"
     },
     {
       "id": "fried-tempeh",

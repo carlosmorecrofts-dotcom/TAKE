@@ -28,16 +28,29 @@
   document.addEventListener('pointerdown', function () { audio(); devBar(); }, { once: true });
   // ---- the app talks: new orders and bookings read out, reminders every few minutes
   var TALK = true; try { TALK = localStorage.getItem('take_talk') !== 'off'; } catch (e) {}
+  // ---- Sound & voice settings, kept on this device (the kitchen screen and the till can differ)
+  var SV = { vol: 'medium', tone: 'chime', ring: 30, lang: 'auto', voice: '', rate: 1, vvol: 1, orders: true, bookings: true, remind: true };
+  try { Object.assign(SV, JSON.parse(localStorage.getItem('take_sv') || '{}')); } catch (e) {}
+  function saveSV() { try { localStorage.setItem('take_sv', JSON.stringify(SV)); } catch (e) {} }
+  var TXT = window.TAKE_SV_TEXT || { en: {} };
+  var pageLang = function () { var l = (document.documentElement.lang || 'en').slice(0, 2); return TXT[l] ? l : 'en'; };
+  function voicesFor(l) { return window.speechSynthesis ? speechSynthesis.getVoices().filter(function (v) { return (v.lang || '').slice(0, 2).toLowerCase() === l; }) : []; }
+  // the voice speaks the app's language when the device has a voice for it, else English
+  function speakLang() { var l = SV.lang === 'en' ? 'en' : pageLang(); return voicesFor(l).length ? l : 'en'; }
+  function fill(s, v) { return String(s || '').replace(/\{(\w+)\}/g, function (m, k) { return v && v[k] != null ? v[k] : ''; }); }
+  function tx(key, v, l) { var T = TXT[l || pageLang()] || TXT.en; return fill(T[key] || TXT.en[key], v); }
   var said = {};
-  function say(text) {
+  function sayText(text, l) {
     if (!TALK || !window.speechSynthesis) return;
-    var u = new SpeechSynthesisUtterance(text); u.lang = 'en-GB'; u.rate = 0.95; u.volume = 1;
-    var v = speechSynthesis.getVoices().filter(function (x) { return /^en/i.test(x.lang); })[0]; if (v) u.voice = v;
+    var u = new SpeechSynthesisUtterance(text), vs = voicesFor(l);
+    u.lang = l; u.rate = +SV.rate || 1; u.volume = +SV.vvol || 1;
+    u.voice = vs.filter(function (x) { return x.name === SV.voice; })[0] || vs[0] || null;
     speechSynthesis.speak(u);
   }
-  function remind(key, everyMin, text) {
-    var t = Date.now(); if (said[key] && t - said[key] < everyMin * 60000) return false;
-    said[key] = t; toast(text); say(text); return true;
+  function say(key, v) { var l = speakLang(); sayText(tx(key, v, l), l); }
+  function remind(id, everyMin, key, v) {
+    var t = Date.now(); if (said[id] && t - said[id] < everyMin * 60000) return false;
+    said[id] = t; toast(tx(key, v)); if (SV.remind) say(key, v); return true;
   }
   var mins = function (iso) { return iso ? Math.round((Date.now() - new Date(String(iso).replace(' ', 'T') + 'Z')) / 60000) : 0; };
   function reminders() {
@@ -45,30 +58,37 @@
     var t = today(), food = data.orders, bk = data.bookings || [], n = 0;
     food.forEach(function (o) {
       if (n > 2) return;
-      if (o.status === 'new' && mins(o.created) >= 10 && remind('on' + o.id, 10, 'Order ' + o.id + ' for ' + o.name + ' is waiting ' + mins(o.created) + ' minutes. Please start cooking.')) n++;
-      else if (o.status === 'ready' && mins(o.updated || o.created) >= 10 && remind('or' + o.id, 10, 'Order ' + o.id + ' for ' + o.name + ' is ready and not collected yet.')) n++;
+      if (o.status === 'new' && mins(o.created) >= 10 && remind('on' + o.id, 10, 'orderWait', { id: o.id, name: o.name, m: mins(o.created) })) n++;
+      else if (o.status === 'ready' && mins(o.updated || o.created) >= 10 && remind('or' + o.id, 10, 'orderReady', { id: o.id, name: o.name })) n++;
     });
     if (MODE === 'kitchen') return;
     bk.forEach(function (b) {
       if (n > 3) return;
-      var who = 'booking ' + b.id + ' for ' + b.name;
-      if (b.status === 'request' && remind('br' + b.id, 15, 'New request, ' + who + ', is waiting for an answer.')) n++;
-      else if (b.pay_claimed && !b.paid && remind('bp' + b.id, 30, 'Please check the payment for ' + who + '.')) n++;
-      else if (b.status === 'confirmed' && b.start && b.start <= t && remind('bh' + b.id, 60, 'Hand over today: ' + who + '.')) n++;
-      else if (b.status === 'out' && b.kind === 'rent' && b.end && b.end < t && remind('bl' + b.id, 60, 'Late return: ' + who + ' was due back on ' + b.end + '. Please message them.')) n++;
-      else if (b.status === 'out' && b.kind === 'rent' && b.end === t && remind('bd' + b.id, 180, 'Due back today: ' + who + '.')) n++;
+      var who = { id: b.id, name: b.name, date: b.end };
+      if (b.status === 'request' && remind('br' + b.id, 15, 'request', who)) n++;
+      else if (b.pay_claimed && !b.paid && remind('bp' + b.id, 30, 'checkPay', who)) n++;
+      else if (b.status === 'confirmed' && b.start && b.start <= t && remind('bh' + b.id, 60, 'handOver', who)) n++;
+      else if (b.status === 'out' && b.kind === 'rent' && b.end && b.end < t && remind('bl' + b.id, 60, 'late', who)) n++;
+      else if (b.status === 'out' && b.kind === 'rent' && b.end === t && remind('bd' + b.id, 180, 'dueToday', who)) n++;
     });
   }
   setInterval(reminders, 60000);
   function talkBtn() { $('#talkBtn').textContent = TALK ? 'Voice on' : 'Voice off'; $('#talkBtn').classList.toggle('warn', !TALK); }
-  $('#talkBtn').onclick = function () { TALK = !TALK; try { localStorage.setItem('take_talk', TALK ? 'on' : 'off'); } catch (e) {} talkBtn(); if (TALK) say('Voice on. I will read new orders and remind you.'); else speechSynthesis.cancel(); };
+  $('#talkBtn').onclick = function () { TALK = !TALK; try { localStorage.setItem('take_talk', TALK ? 'on' : 'off'); } catch (e) {} talkBtn(); if (TALK) say('voiceOn'); else speechSynthesis.cancel(); };
   talkBtn();
 
-  function beep(loud) {
-    var a = actx; if (!SOUND || !a || a.state !== 'running') return;
-    [[880, 0], [1175, .3]].concat(loud ? [[1480, .6]] : []).forEach(function (n) {
-      var o = a.createOscillator(), g = a.createGain(); o.connect(g); g.connect(a.destination);
-      o.frequency.value = n[0]; g.gain.value = loud ? .35 : .2; o.start(a.currentTime + n[1]); o.stop(a.currentTime + n[1] + .25);
+  var TONES = {
+    chime: { wave: 'sine', notes: [[880, 0], [1175, .3], [1480, .6]], len: .25 },
+    bell: { wave: 'triangle', notes: [[1046, 0], [1318, .45], [1046, .9]], len: .5 },
+    beep: { wave: 'square', notes: [[1000, 0], [1000, .22], [1000, .44]], len: .12 }
+  };
+  function beep(loud, force) {
+    var a = actx; if ((!SOUND && !force) || !a || a.state !== 'running') return;
+    var T = TONES[SV.tone] || TONES.chime, vol = { low: .1, medium: .22, loud: .4 }[SV.vol] || .22;
+    T.notes.slice(0, loud ? 3 : 2).forEach(function (n) {
+      var o = a.createOscillator(), g = a.createGain(), t0 = a.currentTime + n[1]; o.type = T.wave; o.connect(g); g.connect(a.destination);
+      o.frequency.value = n[0]; g.gain.setValueAtTime(vol * (T.wave === 'square' ? .5 : 1), t0); g.gain.exponentialRampToValueAtTime(.001, t0 + T.len);
+      o.start(t0); o.stop(t0 + T.len + .02);
     });
   }
 
@@ -84,7 +104,11 @@
     setMode(MODE); refresh();
     if (!timer) timer = setInterval(refresh, MODE === 'kitchen' ? 5000 : 10000);
     // a new order nobody has started yet rings again every 30 seconds on the kitchen screen
-    setInterval(function () { if (MODE === 'kitchen' && data.orders.some(function (o) { return o.status === 'new'; })) beep(true); }, 30000);
+    var lastRing = 0;
+    setInterval(function () {
+      if (!SV.ring || MODE !== 'kitchen' || Date.now() - lastRing < SV.ring * 1000 - 500) return;
+      if (data.orders.some(function (o) { return o.status === 'new'; })) { lastRing = Date.now(); beep(true); }
+    }, 5000);
     keepAwake();
   }
 
@@ -163,8 +187,8 @@
         beep(true); toast(MODE === 'kitchen' ? 'New order' : 'New order or booking');
         setTimeout(function () {
           fresh.forEach(function (x) {
-            if (typeof x === 'number') { var o = d.orders.filter(function (y) { return y.id === x; })[0]; if (o) say('New order ' + o.id + ' for ' + o.name + '. ' + o.items.map(function (i) { return i.qty + ' ' + i.name; }).join(', ') + '.'); }
-            else { var b = d.bookings.filter(function (y) { return 'b' + y.id === String(x).replace(/p$/, ''); })[0]; if (b) say(String(x).slice(-1) === 'p' ? 'Booking ' + b.id + ' for ' + b.name + ' is paid.' : 'New booking ' + b.id + ' from ' + b.name + '.'); }
+            if (typeof x === 'number') { var o = d.orders.filter(function (y) { return y.id === x; })[0]; if (o && SV.orders) say('newOrder', { id: o.id, name: o.name, items: o.items.map(function (i) { return i.qty + ' ' + i.name; }).join(', ') }); }
+            else { var b = d.bookings.filter(function (y) { return 'b' + y.id === String(x).replace(/p$/, ''); })[0]; if (b && SV.bookings) say(String(x).slice(-1) === 'p' ? 'paid' : 'newBooking', { id: b.id, name: b.name }); }
           });
         }, 1200);
       }
@@ -428,7 +452,7 @@
 
   // ---- generic dialog
   function dialog(title, fields, submit) {
-    var f = $('#dlgForm');
+    var f = $('#dlgForm'); f.removeAttribute('data-i18n-skip');
     f.innerHTML = '<h3>' + esc(title) + '</h3>' + fields.map(function (x) {
       var v = x[3] == null ? '' : x[3];
       if (x[2] === 'note') return '<p class="mute" style="font-size:16px;line-height:1.5">' + esc(x[1]) + '</p>';
@@ -443,6 +467,59 @@
       Promise.resolve(submit(v)).then(function () { $('#dlg').hidden = true; refresh(); }).catch(function (err) { $('#dlgNote').textContent = err.message; });
     };
   }
+
+  // ---- Sound & voice window
+  function svButton() { var b = $('#svBtn'); if (b) b.textContent = tx('btn'); }
+  svButton();
+  new MutationObserver(svButton).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  if (window.speechSynthesis) speechSynthesis.onvoiceschanged = function () { if (!$('#dlg').hidden && $('#svForm')) svVoices(); };
+  function svVoices() {
+    var sel = $('#svVoice'); if (!sel) return;
+    var l = $('#svLang').value === 'en' ? 'en' : pageLang(), vs = voicesFor(l);
+    sel.innerHTML = '<option value="">' + esc(tx('autoVoice')) + '</option>' + vs.map(function (v) { return '<option' + (v.name === SV.voice ? ' selected' : '') + '>' + esc(v.name) + '</option>'; }).join('');
+  }
+  function opt(v, label, cur) { return '<option value="' + v + '"' + (String(v) === String(cur) ? ' selected' : '') + '>' + esc(label) + '</option>'; }
+  function check(name, label, on) { return '<label class="sv-check"><input type="checkbox" name="' + name + '"' + (on ? ' checked' : '') + '> ' + esc(label) + '</label>'; }
+  $('#svBtn').onclick = function () {
+    audio();
+    var f = $('#dlgForm'), t = function (k) { return tx(k); };
+    f.setAttribute('data-i18n-skip', '');
+    f.innerHTML = '<div id="svForm"><h3>' + esc(t('title')) + '</h3>' +
+      '<h4 class="sv-h">' + esc(t('sound')) + '</h4>' + check('sound', t('soundOn'), SOUND) +
+      '<div class="two"><label>' + esc(t('volume')) + '<select name="vol">' + opt('low', t('low'), SV.vol) + opt('medium', t('medium'), SV.vol) + opt('loud', t('loud'), SV.vol) + '</select></label>' +
+      '<label>' + esc(t('tone')) + '<select name="tone">' + opt('chime', t('chime'), SV.tone) + opt('bell', t('bell'), SV.tone) + opt('beep', t('beep'), SV.tone) + '</select></label></div>' +
+      '<label>' + esc(t('ring')) + '<select name="ring">' + opt(0, t('off'), SV.ring) + opt(30, t('every30'), SV.ring) + opt(60, t('every60'), SV.ring) + opt(120, t('every120'), SV.ring) + '</select></label>' +
+      '<button type="button" class="btn btn-ghost sv-test" id="svTestSound">' + esc(t('testSound')) + '</button>' +
+      '<h4 class="sv-h">' + esc(t('voice')) + '</h4>' + check('talk', t('voiceOnL'), TALK) +
+      '<div class="two"><label>' + esc(t('lang')) + '<select name="lang" id="svLang">' + opt('auto', t('appLang'), SV.lang) + opt('en', t('english'), SV.lang) + '</select></label>' +
+      '<label>' + esc(t('who')) + '<select name="voice" id="svVoice"></select></label></div>' +
+      '<div class="two"><label>' + esc(t('speed')) + '<select name="rate">' + opt(.8, t('slow'), SV.rate) + opt(1, t('normal'), SV.rate) + opt(1.2, t('fast'), SV.rate) + '</select></label>' +
+      '<label>' + esc(t('volume')) + '<select name="vvol">' + opt(.5, t('low'), SV.vvol) + opt(.8, t('medium'), SV.vvol) + opt(1, t('loud'), SV.vvol) + '</select></label></div>' +
+      '<p class="sv-sub">' + esc(t('announce')) + '</p>' + check('orders', t('aOrders'), SV.orders) + check('bookings', t('aBookings'), SV.bookings) + check('remind', t('aRemind'), SV.remind) +
+      '<button type="button" class="btn btn-ghost sv-test" id="svTestVoice">' + esc(t('testVoice')) + '</button>' +
+      '<div class="row"><button class="btn btn-green" type="submit">' + esc(t('save')) + '</button><button class="btn btn-ghost" type="button" id="dlgX">' + esc(t('close')) + '</button></div><p class="form-note" id="dlgNote"></p></div>';
+    svVoices();
+    $('#svLang').onchange = function () { SV.voice = ''; svVoices(); };
+    var read = function () {
+      var v = Object.fromEntries(new FormData(f));
+      return { vol: v.vol, tone: v.tone, ring: +v.ring, lang: v.lang, voice: v.voice || '', rate: +v.rate, vvol: +v.vvol, orders: !!v.orders, bookings: !!v.bookings, remind: !!v.remind, sound: !!v.sound, talk: !!v.talk };
+    };
+    $('#svTestSound').onclick = function () { var v = read(), keep = { vol: SV.vol, tone: SV.tone }; SV.vol = v.vol; SV.tone = v.tone; audio(); setTimeout(function () { beep(true, true); Object.assign(SV, keep); }, 60); };
+    $('#svTestVoice').onclick = function () {
+      var v = read(), keep = Object.assign({}, SV), talk = TALK; delete v.sound; delete v.talk; Object.assign(SV, v); TALK = true;
+      if (window.speechSynthesis) speechSynthesis.cancel(); say('test'); TALK = talk; Object.assign(SV, keep);
+    };
+    $('#dlg').hidden = false;
+    $('#dlgX').onclick = function () { $('#dlg').hidden = true; f.removeAttribute('data-i18n-skip'); };
+    f.onsubmit = function (e) {
+      e.preventDefault();
+      var v = read(); SOUND = v.sound; TALK = v.talk; delete v.sound; delete v.talk; Object.assign(SV, v); saveSV();
+      try { localStorage.setItem('take_sound', SOUND ? 'on' : 'off'); localStorage.setItem('take_talk', TALK ? 'on' : 'off'); } catch (x) {}
+      if (!TALK && window.speechSynthesis) speechSynthesis.cancel();
+      talkBtn(); devBar(); toast(tx('saved'));
+      $('#dlg').hidden = true; f.removeAttribute('data-i18n-skip');
+    };
+  };
 
   if (pin) api('login').then(start).catch(function () {});
   // Which way did the money come? Kept per order, and summed in the takings.

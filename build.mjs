@@ -105,7 +105,7 @@ const groupOf = (c) => (cat.menuGroups || []).find((g) => g.cats.includes(c));
 const sepHtml = (g) => `<div class="menu-sep"><h3>${esc(g.name)}</h3>${g.cats.length > 1 || g.cats[0] !== g.name ? `<div class="cats">${g.cats.map((x) => `<span>${esc(x)}</span>`).join('')}</div>` : ''}</div>`;
 let lastGroup = null;
 const menuStatic = cat.menu.map((i) => { const g = groupOf(i.cat); const sep = g && g !== lastGroup ? sepHtml(g) : ''; lastGroup = g; return sep + `<div class="card dish${i.img ? ' has-img' : ''}"><span class="dish-no">${i.no}</span>${i.img ? `<div class="dish-pic"><img class="dish-img" src="/assets/img/${i.img}" alt="${esc(i.name)}${i.ex ? ' (example photo)' : ' at TAKE'}" width="360" height="360" loading="lazy">${i.ex ? (i.ex.source ? `<a class="ex-tag" href="${i.ex.source}" target="_blank" rel="noopener" title="Photo: ${esc(i.ex.author)}, ${esc(i.ex.licence)}">Example photo</a>` : `<span class="ex-tag" title="${esc(i.ex.author)}">Example photo</span>`) : ''}</div>` : ''}<div class="dish-body"><span class="label">${esc(i.cat)}</span><h3>${esc(i.name)}</h3>${i.desc ? `<p class="dish-desc">${esc(i.desc)}</p>` : ''}<span class="price">${i.price ? k(i.price) : 'Price at the counter'}</span></div></div>`; }).join('');
-const bikeImg = (id) => { const p = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'bike-photos.json'), 'utf8')).photos[id]; return p ? `<img class="bike-img" src="/assets/img/${p.file}" alt="" loading="lazy">` : ''; };
+const bikeImg = (id) => { const p = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'bike-photos.json'), 'utf8')).photos[id]; return p ? `<img class="bike-img${p.take ? ' take' : ''}" src="/assets/img/${p.file}" alt="" loading="lazy">` : ''; };
 const fleetStatic = cat.bikes.map((b) => `<div class="card bike">${bikeImg(b.id)}<span class="label">${b.cc}cc · ${b.kind}</span><h3>${esc(b.name)}</h3><div class="rates"><div><b>${b.day ? k(b.day) : '?'}</b>day</div><div><b>${b.week ? k(b.week) : '?'}</b>week</div><div><b>${b.month ? k(b.month) : '?'}</b>month</div></div></div>`).join('');
 
 const TOKENS = {
@@ -198,7 +198,7 @@ function staffLayout(meta, body) {
 </head><body class="page-${meta.slug}">
 ${fill(body)}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="/assets/js/data.js"></script><script src="/assets/js/staff.js"></script>
+<script src="/assets/js/data.js"></script><script src="/assets/js/staff-voice-text.js"></script><script src="/assets/js/staff.js"></script>
 <script src="/i18n.js" defer></script><script src="/assets/js/currency.js"></script>
 </body></html>
 `;
@@ -401,7 +401,7 @@ sdPut('staff.webmanifest', JSON.stringify(man, null, 2) + '\n');
 sdPut('staff-sw.js', fs.readFileSync(path.join(outDir, 'staff-sw.js'), 'utf8')
   .replace("['/staff',", "['/',").replace(/u\.pathname === '\/staff' \|\| u\.pathname === '\/staff\.html' \? '\/staff'/, "u.pathname === '/' || u.pathname === '/index.html' ? '/'")
   .replace("u.pathname === '/staff.html' ? '/staff'", "u.pathname === '/index.html' ? '/'"));
-['assets/css/style.css', 'assets/css/app.css', 'assets/js/data.js', 'assets/js/staff.js', 'assets/js/currency.js', 'i18n.js', 'assets/img/logo-word.png', 'favicon.ico',
+['assets/css/style.css', 'assets/css/app.css', 'assets/js/data.js', 'assets/js/staff.js', 'assets/js/staff-voice-text.js', 'assets/js/currency.js', 'i18n.js', 'assets/img/logo-word.png', 'favicon.ico',
   ...fs.readdirSync(path.join(outDir, 'i18n')).map((f) => 'i18n/' + f),
   ...fs.readdirSync(path.join(outDir, 'assets', 'img')).filter((f) => /^take-t/.test(f)).map((f) => 'assets/img/' + f)].forEach(sdCopy);
 sdPut('_headers', '/*\n  X-Robots-Tag: noindex, nofollow\n/assets/*\n  Cache-Control: public, max-age=604800\n');

@@ -195,3 +195,10 @@ body.kds .tk .sb.go { flex: 1 1 100%; }
 
 /* a ghost button made with <button> must not take the browser's white background (staff dialogs: Close) */
 button.btn-ghost { background: transparent; }
+
+/* staff: Sound & voice window */
+#svForm .sv-h { font-family: Oswald, sans-serif; text-transform: uppercase; letter-spacing: .04em; color: var(--green); margin: 18px 0 8px; font-size: 18px; }
+#svForm .sv-sub { margin: 12px 0 4px; color: var(--mute); font-size: 14px; }
+#svForm .sv-check { display: flex; gap: 10px; align-items: center; margin: 8px 0; font-size: 15px; color: var(--txt); }
+#svForm .sv-check input { width: 20px; height: 20px; accent-color: var(--green); }
+#svForm .sv-test { margin: 10px 0 4px; padding: 9px 18px; font-size: 14px; }
