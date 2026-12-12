@@ -2,7 +2,7 @@
   "_note": "TAKE fleet photos (take:true, no credit) and, for models without one yet, Wikimedia Commons photos used under their licences with credit.",
   "photos": {
     "beat": {
-      "file": "bikes/beat-take.jpg",
+      "file": "bikes/beat-take2.jpg",
       "take": true,
       "title": "TAKE fleet"
     },
@@ -25,7 +25,7 @@
       "title": "TAKE fleet"
     },
     "vario": {
-      "file": "bikes/vario-take.jpg",
+      "file": "bikes/vario-take2.jpg",
       "take": true,
       "title": "TAKE fleet"
     },
